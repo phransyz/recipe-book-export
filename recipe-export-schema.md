@@ -5,15 +5,24 @@ regenerated weekly (Mondays) from the live book; this document describes the
 file as produced, verified against the Dec 21, 2026 export (334 records). The
 record count grows as new saves are pulled in — do not hard-code it.
 
-## File
+## Files
 
-- `recipes-data-dump.json` — a JSON array of recipe records, UTF-8.
-- Companion files in the same folder: `recipes-data-dump.csv` (flat view,
-  including an `equipment` column) and `recipe-book.html` (standalone
-  searchable page, equipment shown and searchable). Ingest the JSON; the
-  others are for humans/spreadsheets.
-- The file is a full snapshot each time, not a delta. Re-importing it must be
-  idempotent (see "Sync semantics").
+The export is published weekly as a pull request to the GitHub repo
+`phransyz/recipe-book-export`. Repo layout:
+
+- `recipes.json` — full snapshot: a JSON array of recipe records, UTF-8.
+  Always current as of the latest merged export. Use it to bootstrap a new
+  importer or to recover from any missed updates.
+- `deltas/YYYY-MM-DD.json` — one mutation file per weekly export, dated by
+  export day. The incremental sync mechanism; see "Delta files".
+- `recipes.csv` — flat view, one row per recipe, including an `equipment`
+  column. For humans/spreadsheets.
+- `recipe-export-schema.md` — this document.
+
+Locally, the same export is generated as `recipes-data-dump.json` /
+`recipes-data-dump.csv` plus a standalone `recipe-book.html` page; the repo
+names above are the published ones. Ingest the JSON (snapshot and/or
+deltas); the CSV and HTML are for humans.
 
 ## Record fields
 
@@ -96,15 +105,60 @@ Counts below are from the Dec 21, 2026 export (334 records).
 
 ## Sync semantics
 
+Two equivalent ways to stay current; pick per importer:
+
+**Snapshot sync** — re-import `recipes.json` wholesale.
+
 - Upsert by `id`. A record already present should be updated in place —
   fields can improve between exports (e.g. a `ref` can gain detail).
 - The snapshot contains no deletion markers. A record missing from a newer
-  export was removed from the book (or unsaved); if the receiving app mirrors
-  the book, treat absence as removal — but only after a successful full
-  parse, never on a partial/failed fetch.
+  snapshot was removed from the book (or unsaved); if the receiving app
+  mirrors the book, treat absence as removal — but only after a successful
+  full parse, never on a partial/failed fetch.
+- Re-importing the same snapshot must be idempotent.
+
+**Delta sync** — bootstrap from `recipes.json` once, then apply each
+`deltas/YYYY-MM-DD.json` newer than your last sync, in date order. See
+"Delta files" below. Removals are explicit there; no absence inference
+needed.
+
+Either way:
+
 - Local state in the receiving app (favorites, notes, cooked history) should
   key off `id` and survive re-imports; the export carries none of it.
 - Order of records is source order, not meaningful for display; sort in-app.
+
+## Delta files
+
+Each weekly export that changes anything adds one file,
+`deltas/YYYY-MM-DD.json` (export date, America/Chicago). Weeks with no
+changes produce no delta and no pull request. Format:
+
+```json
+{
+  "generated_at": "2026-12-28T15:40:00Z",
+  "base_count": 334,
+  "result_count": 341,
+  "added":   [ /* full records, same 11-field shape as the snapshot */ ],
+  "updated": [ /* full records, replacing the stored record with that id */ ],
+  "removed": [ "18398264680153497" ]
+}
+```
+
+- `added` / `updated` carry complete records, not field-level patches.
+  Apply both as upserts by `id`.
+- `removed` carries ids only (tombstones). Delete or tombstone those
+  records; local state keyed by `id` may be kept or dropped per app policy.
+- `base_count` is the record count before this delta, `result_count`
+  after; `result_count = base_count + added - removed`. Use them as a
+  sanity check that no delta was skipped.
+- Applying the same delta twice is harmless (upserts and deletes by `id`
+  are idempotent), but deltas must be applied in date order — an `updated`
+  record assumes the `added` from an earlier delta exists.
+- If counts don't reconcile or a delta is missing, recover by re-importing
+  the current `recipes.json` snapshot and resuming deltas from there.
+- The first published snapshot (334 records, Dec 21, 2026) is the baseline;
+  the first delta is computed against it.
 
 ## Example record (abridged)
 
@@ -131,11 +185,12 @@ Counts below are from the Dec 21, 2026 export (334 records).
 
 - **Manual / AI chat:** upload `recipes-data-dump.json` (plus this schema).
   The weekly job keeps the file current, so always grab the latest.
-- **App being built, zero-touch pull:** host the JSON somewhere with token
-  auth and fetch on a schedule. Recommended shape: a private GitHub repo the
-  weekly job commits to; the app fetches the raw file with a fine-grained,
-  read-only bearer token scoped to that repo. Stable address, version
-  history, revocable.
+- **GitHub repo (the standing setup):** the weekly job opens a pull request
+  against `phransyz/recipe-book-export` with the refreshed snapshot and that
+  week's delta file; merging publishes it. The repo is public, so the raw
+  files fetch without auth. If it is ever made private, fetch with a
+  fine-grained, read-only bearer token scoped to that repo — stable
+  address, version history, revocable.
 - **Existing app with an import API/webhook:** push instead of pull — the
   weekly job sends the JSON to that endpoint using the app's API key.
   Nothing is hosted anywhere reachable.
@@ -160,3 +215,7 @@ Counts below are from the Dec 21, 2026 export (334 records).
    "Equipment vocabulary" — e.g. `stovetop`, `oven`, `air fryer`); no
    free-text equipment phrases appear, and an empty `equipment` list
    renders without error.
+7. Delta sync: starting from a snapshot, applying each later delta in date
+   order reproduces the current snapshot exactly (same ids, same records);
+   `base_count`/`result_count` reconcile at every step; applying a delta
+   twice changes nothing.
