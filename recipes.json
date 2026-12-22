@@ -1,5 +1,112 @@
 [
   {
+    "id": "17955125637038893",
+    "title": "Creamy High Protein Tomato & Feta Soup",
+    "creator": "@johannescullberg.coach",
+    "url": "https://www.instagram.com/reel/DevC026hZIn/",
+    "badge": "full",
+    "chips": [
+      "soup",
+      "tomato",
+      "feta",
+      "high protein",
+      "cottage cheese",
+      "white beans",
+      "4 servings"
+    ],
+    "ingredient_groups": [
+      {
+        "group": "Ingredients (4 servings)",
+        "items": [
+          "2.2 lbs cherry tomatoes (1 kg)",
+          "3 sweet pointed red peppers (or 2 large bell peppers)",
+          "1 large yellow onion",
+          "8 garlic cloves",
+          "5.3 oz feta cheese (150g)",
+          "2 tbsp olive oil",
+          "1 tsp paprika, 1 tsp oregano, ½ tsp chili flakes, salt & pepper"
+        ]
+      },
+      {
+        "group": "For blending",
+        "items": [
+          "17.6 oz cottage cheese (500g)",
+          "8 oz cooked white beans, drained (230g)",
+          "1½ cups chicken broth (350ml)",
+          "A generous handful of fresh basil"
+        ]
+      }
+    ],
+    "ingredients": [
+      "2.2 lbs cherry tomatoes (1 kg)",
+      "3 sweet pointed red peppers (or 2 large bell peppers)",
+      "1 large yellow onion",
+      "8 garlic cloves",
+      "5.3 oz feta cheese (150g)",
+      "2 tbsp olive oil",
+      "1 tsp paprika, 1 tsp oregano, ½ tsp chili flakes, salt & pepper",
+      "17.6 oz cottage cheese (500g)",
+      "8 oz cooked white beans, drained (230g)",
+      "1½ cups chicken broth (350ml)",
+      "A generous handful of fresh basil"
+    ],
+    "method": "1. Preheat oven to 400°F (200°C fan). Add tomatoes, chopped peppers, onion, garlic, and feta to a large baking dish.\n2. Season with spices, salt, and pepper. Drizzle with olive oil and roast for 40–50 minutes until beautifully golden.\n3. Transfer everything, including the roasting juices, to a blender. Add cottage cheese, rinsed white beans, fresh basil, and chicken broth. Start with less broth and adjust until creamy. Blend in two batches if your blender isn’t large enough.\n4. Blend until silky smooth. Gently reheat if needed, then top with fresh basil and chili flakes.",
+    "steps": [
+      "Preheat oven to 400°F (200°C fan). Add tomatoes, chopped peppers, onion, garlic, and feta to a large baking dish.",
+      "Season with spices, salt, and pepper. Drizzle with olive oil and roast for 40–50 minutes until beautifully golden.",
+      "Transfer everything, including the roasting juices, to a blender. Add cottage cheese, rinsed white beans, fresh basil, and chicken broth. Start with less broth and adjust until creamy. Blend in two batches if your blender isn’t large enough.",
+      "Blend until silky smooth. Gently reheat if needed, then top with fresh basil and chili flakes."
+    ],
+    "equipment": [
+      "oven",
+      "blender",
+      "baking dish"
+    ]
+  },
+  {
+    "id": "17864616462678920",
+    "title": "Parmesan-crusted potatoes",
+    "creator": "@asipoftexas",
+    "url": "https://www.instagram.com/reel/Dd4NAD4RwzZ/",
+    "badge": "video",
+    "chips": [
+      "potatoes",
+      "parmesan",
+      "crispy potatoes",
+      "side dish"
+    ],
+    "ingredient_groups": [
+      {
+        "group": "Ingredients",
+        "items": [
+          "potatoes",
+          "1/4 cup melted butter",
+          "1/2 cup Parmesan cheese",
+          "all-purpose seasoning",
+          "cajun seasoning"
+        ]
+      }
+    ],
+    "ingredients": [
+      "potatoes",
+      "1/4 cup melted butter",
+      "1/2 cup Parmesan cheese",
+      "all-purpose seasoning",
+      "cajun seasoning"
+    ],
+    "method": "1. Halve the small yellow potatoes and score them.\n2. Coat a baking sheet with the melted butter and sprinkle it with the Parmesan cheese, all-purpose seasoning, and cajun seasoning.\n3. Place the potatoes cut-side down onto the prepared baking sheet.\n4. Bake until the potatoes have a deeply browned, crunchy cheese crust.",
+    "steps": [
+      "Halve the small yellow potatoes and score them.",
+      "Coat a baking sheet with the melted butter and sprinkle it with the Parmesan cheese, all-purpose seasoning, and cajun seasoning.",
+      "Place the potatoes cut-side down onto the prepared baking sheet.",
+      "Bake until the potatoes have a deeply browned, crunchy cheese crust."
+    ],
+    "equipment": [
+      "oven",
+      "sheet pan"
+    ]
+  },
+  {
     "id": "18111905870210857",
     "title": "Chef Jahed's 5 Signature Steak Marinades",
     "creator": "@chefjahed.page",
