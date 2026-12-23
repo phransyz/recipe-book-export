@@ -1,4 +1,6 @@
 # Recipe Book Exports
 ## Source
 
-Testing Export Scheduling from Muse for IG Reels.
+This is an export of the Food related Instagram Reels I've been collecting for ages. 
+
+It's built by Muse.
